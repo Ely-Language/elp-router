@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09090a">
+    <title>Ely Packages — реестр пакетов</title>
+    <meta name="description" content="Реестр пакетов Ely: поиск, версии, зависимости и команды elp add.">
+    <link rel="icon" type="image/png" href="Ely.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/shell.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="registry-page">
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand" href="index.html" aria-label="Ely">
+                <img src="Ely.png" alt="" width="30" height="30">
+            </a>
+            <nav class="site-nav" aria-label="Навигация">
+                <a href="index.html" aria-current="page">Пакеты</a>
+                <a href="https://ely-language.github.io/packages.html">Регистрация пакета</a>
+                <a href="https://ely-language.github.io/">Сайт языка</a>
+            </nav>
+            <div class="masthead-actions">
+                <a class="btn btn-primary btn-sm" href="https://ely-language.github.io/packages.html">Опубликовать пакет</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-open">
+            <div class="container">
+                <h1>Пакеты <em>Ely</em></h1>
+                <p class="lede">Реестр Ely Packages. Индекс обновляется автоматически из GitHub-репозиториев с темой <code>ely-package</code>.</p>
+                <div class="registry-search-row">
+                    <label class="sr-only" for="search">Поиск пакетов</label>
+                    <input id="search" class="registry-search" type="search" placeholder="Имя или описание пакета…" autocomplete="off" spellcheck="false">
+                    <span class="registry-count" id="resultCount" aria-live="polite"></span>
+                </div>
+                <p class="page-open-meta">
+                    <span>Установка: <code>elp add &lt;имя&gt;</code> или <code>elp add @owner/repo</code></span>
+                </p>
+            </div>
+        </section>
+
+        <section class="section registry-list-section" aria-label="Список пакетов">
+            <div class="container">
+                <div id="list" class="package-grid" aria-live="polite">
+                    <p class="registry-state">Загрузка…</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="Ely">
+                        <img src="Ely.png" alt="" width="26" height="26">
+                    </a>
+                    <p>Индекс пакетов Ely. Подробности публикации — в <a href="https://github.com/Ely-Language/elp-router">elp-router</a>.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/Ely-Language/elp-router" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://ely-language.github.io/packages.html">Регистрация пакета</a></li>
+                    <li><a href="https://ely-language.github.io/docs.html">Документация</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Ely-Language. Открытый исходный код.</span>
+                <span>Сделано на Python, C++ и упорстве.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>

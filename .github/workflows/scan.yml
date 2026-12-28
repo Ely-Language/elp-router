@@ -1,0 +1,40 @@
+name: scan-registry
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.SCAN_TOKEN }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Scan GitHub packages
+        run: node scripts/scan.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.SCAN_TOKEN }}
+
+      - name: Commit updated registry
+        run: |
+          git config user.name  "elp-registry-bot"
+          git config user.email "elp-registry-bot@users.noreply.github.com"
+          git add names.json index.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "chore(scan): refresh registry"
+          git push
